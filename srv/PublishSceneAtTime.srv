@@ -1,0 +1,5 @@
+builtin_interfaces/Time stamp
+int32 num_scans
+---
+bool success
+string message

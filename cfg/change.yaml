@@ -1,0 +1,78 @@
+/**:
+  ros__parameters:
+    save_path: "/"
+    publish_change_list: true
+    print_map_pub_screen: false
+    print_timing: false
+    print_debug: false
+    map_pub_timer: 5.0 # seconds
+    save_full_base_map: false
+    save_full_new_map: false  # If false, just saves base/new map from most recent change detection instance
+    voxel_size: 0.0           # If < 0.1 no filter applied
+
+    change_detect_params:
+      frame_id: "map"
+
+      # Multi-session change detection: before the first session boundary the
+      # node only builds scenes (no detection); after a boundary, detection runs
+      # only for scenes born in an earlier session, so changes are always
+      # pre-boundary base vs post-boundary query. A boundary fires automatically
+      # when message time jumps forward by more than auto_trigger_time_jump
+      # seconds (0 disables the automatic trigger).
+      # TODO: Add manual trigger or trigger based on Pinnet
+      multi_session:
+        enable: false
+        auto_trigger_time_jump: 5.0
+
+      unique_scan_dist: 0.5
+      max_scene_desc_diff: 1.0
+
+      # Indoor
+      # max_scene_area: 15.
+      # max_scene_diameter: 15.
+      # size_inflation: 0.5
+
+      # Outdoor
+      max_scene_area: 120.0
+      max_scene_diameter: 100.0
+      size_inflation: 7.5
+
+      # OS1
+      sensor_fov_angle: 22.5 # 1/2 of total fov angle
+      sensor_fov_range: 60.
+
+      # OS0
+      # sensor_fov_angle: 45.
+      # sensor_fov_range: 40.
+
+      # Range Image projection for occlusion filter, resolution should depend on submap density
+      range_img_theta_step: 0.6 # Horizontal resoltuion (> 360 / horiz. resolution)
+      range_img_phi_step: 0.7   # Vertical resolution (~ 4* sensor_fov_angle / num_lasers)
+      thr_range_img_diff: 0.005
+
+      #must be 0-360
+      angle_range_start: 0.
+      angle_range_end: 360.
+
+      # OptMap call parameters
+      # submap_scaling: 5.0 # Change depending on the density of the LiDAR (higher if sparse sensor i.e., fewer lasers / less horizontal resolution)
+      submap_scaling: 0.5
+
+      non_ground:
+        threshold_min: 0.1
+        threshold_max: 5.0
+        k_nearest_pts: 5. 
+
+        filter_k_nearest_pts: 25. # More points makes noise filter more aggressive
+        filter_dist_thresh_upper: 0.25 # Larger distance makes noise filter more aggressive
+
+
+
+
+
+
+
+
+
+
+

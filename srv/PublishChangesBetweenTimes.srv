@@ -1,0 +1,5 @@
+builtin_interfaces/Time t1
+builtin_interfaces/Time t2
+---
+bool success
+string message

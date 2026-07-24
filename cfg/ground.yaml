@@ -1,0 +1,20 @@
+/**:
+  ros__parameters:
+    ground_params:
+      # Important
+      r_max: 50.              # Max radius (in xy plane) for ground segmentation
+      r_min: 0.01             # Min radius (in xy plane) for ground segmentation (possibly delete if using submap approach)
+      thr_dist: 0.1           # Distance along z-axis from ground plane to be classified as non-ground
+
+      # Should remain stable
+      n_segments: 8           # Number of angular segments for ground segmentation
+      n_bins: 10              # Number of radial bins per segment for ground segmentation
+      lowest_z_val: -1.5      # Minimum z value for points to be considered for initial seed points
+      thr_elevation: 1.       # Check, if ground segment avg. z value is above this then segment is classified as non-ground
+      thr_uprightness: 0.5    # Check, if ground segment normal vector's z component is less than this then segment is classified as non-ground
+      thr_seeds: 0.2          # Distance above average bin height to be considered for initial seed points
+      num_seed_points: 100    # Number of initial seed points
+      num_iter: 3             # Number of iterations of estimating ground plane -> finding ground points from estimated ground plane
+      min_points: 1           # Number of points in a bin to have the ground estimated
+      plane_sim_thresh: 2.2   # Change objects must have a distribution similarity (similar to angle between normals) greater than this to be a change
+      plane_dist_thresh: 2.0  # Change objects must have a distance from the ground plane less than this to be a change

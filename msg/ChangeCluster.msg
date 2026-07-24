@@ -1,0 +1,3 @@
+geometry_msgs/Point cluster_center
+int32 num_points
+builtin_interfaces/Time stamp
